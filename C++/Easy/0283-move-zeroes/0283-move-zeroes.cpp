@@ -2,22 +2,23 @@ class Solution {
 public:
     void moveZeroes(vector<int>& nums) {
         int n = nums.size();
-        if(n == 1) return;
-        int k = 0;
-        int j = 0;
-        for(int i = 0 ;i < n;i++){
-            if(nums[i] == 0 ) i = k;
-            break;
+        if ( n == 1) return ;
+        int k  =-1;
+        int j =0;
+        for ( int i = 0 ; i < n ;i++){
+            if(nums[i] == 0){ k = i;
+            break;}
         }
-        while(j < n){
+        if (k == -1) return;
+        j = k+1;
+        while ( j < n){
             if(nums[j] != 0){
-                swap(nums[k], nums[j]);
+                swap(nums[j] , nums[k]);
                 k++;
             }
             j++;
         }
-        return;
+        return ;
+        
     }
 };
-
-
