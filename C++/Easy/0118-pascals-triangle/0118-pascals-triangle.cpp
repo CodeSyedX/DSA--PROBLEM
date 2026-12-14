@@ -1,24 +1,15 @@
 class Solution {
 public:
-   vector<int>gen(int n){
-    vector<int>ans;
-    long long val = 1;
-    ans.push_back(1);
-    for(int i = 1; i < n ; i++){
-        val = val * (n-i);
-        val = val /(i);
-        ans.push_back(val);
-
-    }
-    return ans;
-    
-   }
     vector<vector<int>> generate(int numRows) {
-        vector<vector<int>>final;
-        for(int i = 1; i <= numRows; i++){
-            final.push_back(gen(i));
+     int n = numRows;
+        vector<vector<int>>ans;
+        for( int i = 0 ; i < n;i++ ){
+            vector<int>curr(i+1, 1);
+            for ( int j = 1; j < i;j++){
+                curr[j] = ans[i-1][j-1] + ans[i-1][j];
+            }
+            ans.push_back(curr);
         }
-        return final;
-        
+        return ans;
     }
 };
