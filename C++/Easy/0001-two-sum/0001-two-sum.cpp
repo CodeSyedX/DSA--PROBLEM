@@ -1,15 +1,26 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        unordered_map<int , int>mpp;
-        for( int i = 0; i < nums.size(); i++){
-            int complement = target - nums[i];
-            if(mpp.count(complement)){
-                return{mpp[complement] , i};
-
-            }
-            mpp[nums[i]] = i;
+        int n = nums.size();
+        if (n == 1) return {};
+        vector<pair<long long, int>>ans;
+        for( int i = 0 ; i < n ;i++){
+            ans.push_back({nums[i], i});
         }
+       int left = 0;
+       int right  = n-1;
+       sort(ans.begin(), ans.end());
+     while(left < right){
+        long long sum = ans[left].first+ ans[right].first;
+        if(sum == target){
+            return {ans[left].second, ans[right].second};
+        }
+     if(sum < target)left++;
+     else{
+        right --;
+     }
+
+     }
         return {};
     }
 };
