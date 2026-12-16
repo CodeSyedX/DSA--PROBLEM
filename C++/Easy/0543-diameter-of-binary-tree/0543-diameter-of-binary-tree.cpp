@@ -19,9 +19,10 @@ public:
     private:
     int diar(TreeNode* root , int & maxi){
         if(root  == nullptr) return 0;
-        int lh = diar(root->left, maxi);
-        int rh = diar(root->right , maxi);
-        maxi = max(maxi ,lh+ rh);
-        return 1 + max(lh,rh);  
+        int lh = diar(root->left , maxi);
+        int rh = diar(root->right, maxi);
+        maxi = max(maxi , lh+rh);
+        return 1 + max(lh,rh);
+
          }
 };
